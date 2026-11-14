@@ -5,6 +5,13 @@ It is the design and behaviour source for a WordPress theme built on the
 Pencil by Rino plugin. Open any file in `pages/` in a browser; nothing needs
 building or installing.
 
+## View it
+
+**https://mitchr3p.github.io/sustiva-foods_css/** opens the prototype. The site
+shown there is `staging/`, a copy of the current pages with plain names
+(`index.html`, `shop.html`, `checkout.html` and so on). It is rebuilt from the
+working files by `python scripts/build-staging.py`; never edit `staging/` by hand.
+
 ## Pages (`pages/`)
 
 | Page | What it is |
