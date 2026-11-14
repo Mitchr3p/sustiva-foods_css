@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-type="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community hub | Sustiva Foods</title>
+<meta name="description" content="Recipes, kitchen tips and articles from Sustiva Foods and the people who cook with us.">
+<link rel="stylesheet" href="../css/site-v3.css">
+<script src="../js/vendor/gsap.min.js" defer></script>
+<script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+<script src="../js/order.js" defer></script>
+<script src="../js/motion.js" defer></script>
+<!-- Discover page v1. Photographs are temporary stand-ins (../images/stock/SOURCES.md).
+     The statement, about text, process steps and articles are drafts for the
+     client to confirm. -->
+</head>
+<body>
+
+<!-- ============ HEADER: identical on every page. Edit all pages together
+     (in WordPress this becomes header.php) ============ -->
+<nav class="nav" aria-label="Main">
+  <div class="nav__in">
+    <a class="nav__logo" href="index-v3.html" aria-label="Sustiva Foods, home">
+      <svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true">
+        <defs><mask id="bean-nav"><rect width="96" height="96" fill="#000"/>
+          <ellipse cx="46" cy="58" rx="25" ry="18" fill="#fff"/>
+          <ellipse cx="41" cy="85" rx="20" ry="15" fill="#000"/></mask></defs>
+        <rect class="bean" width="96" height="96" mask="url(#bean-nav)"/>
+        <path class="stem" d="M65 46 C71 39 71 32 68 27" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M0 -12 C8 -4 8 7 0 12 C-8 7 -8 -4 0 -12 Z" fill="#8AB661" transform="translate(73,19) rotate(36)"/>
+      </svg>
+      Sustiva Foods
+    </a>
+
+    <ul class="nav__items">
+      <li class="nav__item">
+        <a class="nav__trigger" href="shop-v1.html">Shop</a>
+        <div class="mega"><div class="mega__in">
+          <ul>
+            <li><a href="shop-v1.html">All products<small>Beans, plantain powder, honey and palm oil</small></a></li>
+            <li><button type="button" popovertarget="wa">Order on WhatsApp<small>Scan the code or open WhatsApp Web</small></button></li>
+            <li><a href="index-v3.html#bulk">Bulk and vendors<small>Pricing for restaurants and sellers</small></a></li>
+          </ul>
+          <a class="mega__card" href="shop-v1.html"><img src="../images/stock/beans-bowl.jpg" alt="" loading="lazy">
+            <span>The shop<small>Everything we sell, on one page</small></span></a>
+        </div></div>
+      </li>
+      <li class="nav__item"><a class="nav__trigger" href="shop-v1.html#best-sellers">Best seller</a></li>
+      <li class="nav__item">
+        <a class="nav__trigger" href="discover-v1.html">Discover</a>
+        <div class="mega"><div class="mega__in">
+          <ul>
+            <li><a href="discover-v1.html#about">About us<small>Who we are and why we started</small></a></li>
+            <li><a href="discover-v1.html#sourcing">Sourcing<small>Where our products come from</small></a></li>
+            <li><a href="#delivery">Delivery and coverage<small>Lagos and the rest of Nigeria</small></a></li>
+            <li><a href="discover-v1.html#faq">Questions<small>Ordering, payment and storage</small></a></li>
+          </ul>
+          <a class="mega__card" href="discover-v1.html#sourcing"><img src="../images/stock/farm-woman.jpg" alt="" loading="lazy">
+            <span>Sourcing<small>Where our products come from</small></span></a>
+        </div></div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__trigger" href="community-v1.html">Community</a>
+        <div class="mega"><div class="mega__in">
+          <ul>
+            <li><a href="community-v1.html">Community hub<small>Recipes and tips from people who cook with us</small></a></li>
+            <li><a href="index-v3.html#reviews">Reviews<small>What customers say</small></a></li>
+            <li><a href="community-v1.html#share">Share a recipe<small>Send us how you cook it</small></a></li>
+            <li><a href="#">Market prices<span class="soon">Soon</span><small>This week's prices for staples</small></a></li>
+          </ul>
+          <button class="mega__card" type="button" popovertarget="offer">
+            <img src="../images/stock/akara-bean-cake.jpg" alt="" loading="lazy">
+            <span>10% off your first order<small>Join and we email you a code</small></span></button>
+        </div></div>
+      </li>
+    </ul>
+
+    <a class="nav__hi" href="contact-v1.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 20l1.1-4.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+      Say hi
+    </a>
+    <button class="nav__bag" type="button" popovertarget="bag" aria-label="Your order">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="bag__count" data-bag-count hidden>0</span>
+    </button>
+    <button class="nav__burger" type="button" popovertarget="mnav" aria-label="Open menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mnav" id="mnav" popover>
+  <div class="mnav__top">
+    <strong style="font-family:var(--display);font-size:19px;color:var(--forest)">Sustiva Foods</strong>
+    <button class="mnav__close" type="button" popovertarget="mnav" popovertargetaction="hide" aria-label="Close menu">&times;</button>
+  </div>
+  <div class="mnav__body">
+    <details><summary>Shop</summary><ul>
+      <li><a href="shop-v1.html">All products</a></li>
+      <li><button type="button" popovertarget="wa">Order on WhatsApp</button></li>
+      <li><a href="index-v3.html#bulk">Bulk and vendors</a></li>
+    </ul></details>
+    <a class="mnav__link" href="shop-v1.html#best-sellers">Best seller</a>
+    <details><summary>Discover</summary><ul>
+      <li><a href="discover-v1.html#about">About us</a></li><li><a href="discover-v1.html#sourcing">Sourcing</a></li>
+      <li><a href="#delivery">Delivery and coverage</a></li><li><a href="discover-v1.html#faq">Questions</a></li>
+    </ul></details>
+    <details><summary>Community</summary><ul>
+      <li><a href="community-v1.html">Community hub</a></li><li><a href="index-v3.html#reviews">Reviews</a></li>
+      <li><a href="community-v1.html#share">Share a recipe</a></li>
+      <li><a href="#">Market prices <span class="soon">Soon</span></a></li>
+    </ul></details>
+    <a class="nav__hi" href="contact-v1.html">Say hi</a>
+  </div>
+</div>
+
+<div class="offertab">
+  <button class="offertab__btn" type="button" popovertarget="offer">Get 10% off</button>
+  <button class="offertab__x" type="button" aria-label="Hide this offer">&times;</button>
+</div>
+
+<div class="offer" id="offer" popover>
+  <div class="offer__in">
+    <div class="offer__img"><img src="../images/stock/akara-bean-cake.jpg" alt="" loading="lazy"></div>
+    <div class="offer__body">
+      <button class="offer__close" type="button" popovertarget="offer" popovertargetaction="hide" aria-label="Close">&times;</button>
+      <p class="label">Join the Sustiva community</p>
+      <h2>Get 10% off your first order</h2>
+      <p>Leave your email and we send you a code. Quote it when you order on
+      WhatsApp, before it expires.</p>
+      <form action="#" method="post">
+        <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
+        <button class="btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg> Send my code</button>
+      </form>
+      <small>We use your email to send the code and the occasional recipe. You can
+      unsubscribe at any time. See our privacy page.</small>
+    </div>
+  </div>
+</div>
+
+<!-- Order drawer: filled by js/order.js from the visitor's saved order -->
+<div class="bag" id="bag" popover>
+  <div class="bag__head">
+    <h2>Your order</h2>
+    <button class="bag__x" type="button" popovertarget="bag" popovertargetaction="hide" aria-label="Close">&times;</button>
+  </div>
+  <div class="bag__body">
+    <ul class="olist" data-order-list></ul>
+    <div class="bag__empty" data-order-empty>
+      <p>Nothing in your order yet.</p>
+      <a class="arrowlink" href="shop-v1.html">Visit the shop</a>
+    </div>
+  </div>
+  <div class="bag__foot" data-order-filled hidden>
+    <div class="bag__sub"><span>Subtotal</span><b data-subtotal>&#8358;0</b></div>
+    <p>Delivery is added at checkout.</p>
+    <a class="btn-wa btn-wa--big" href="order-v1.html"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg> Checkout</a>
+  </div>
+</div>
+
+<!-- WhatsApp: the QR code is a placeholder for wa.me/2340000000000. Regenerate it with
+     the real number before launch (see PLAN.md). -->
+<div class="wa" id="wa" popover>
+  <button class="offer__close" type="button" popovertarget="wa" popovertargetaction="hide" aria-label="Close">&times;</button>
+  <p class="label">Order on WhatsApp</p>
+  <h2>Chat with us to order</h2>
+  <p class="wa__lead">Scan with your phone camera to open a chat with Sustiva Foods. Tell
+  us what you need and we confirm stock and the delivery fee before you pay.</p>
+  <div class="wa__qr"><img src="../images/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Sustiva Foods"></div>
+  <p class="wa__num">+234 000 000 0000<small>WhatsApp Business</small></p>
+  <div class="wa__actions">
+    <a class="btn-wa wa__web" href="https://web.whatsapp.com/send?phone=2340000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg> Open WhatsApp Web</a>
+    <a class="btn-wa wa__app" href="https://wa.me/2340000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg> Open WhatsApp</a>
+  </div>
+  <p class="wa__alt">Have WhatsApp on this computer? <a href="https://wa.me/2340000000000">Open the app</a></p>
+</div>
+
+<!-- ============ HERO (inner page, one photograph) ============ -->
+<header class="hero hero--inner" id="top">
+  <div class="slides" aria-hidden="true">
+    <div class="slide"><img src="../images/stock/cooking-kitchen.jpg" alt=""></div>
+  </div>
+  <div class="hero__copy">
+    <p class="hero__crumb"><a href="index-v3.html">Home</a><span>/</span>Community</p>
+    <h1>Community hub</h1>
+  </div>
+</header>
+
+<!-- ============ FEATURED POST ============ -->
+<section class="on-paper hubfeat-sec">
+  <div class="wrap">
+    <a class="hubfeat" href="#">
+      <div class="hubfeat__img"><img src="../images/stock/moi-moi.jpg" alt="Moi moi on a plate" loading="lazy"></div>
+      <div class="hubfeat__body">
+        <p class="art__meta">Recipe of the month</p>
+        <h2>Moi moi with powdered beans</h2>
+        <p>Moi moi without the soaking, peeling and grinding. Mix the powder with
+        pepper, onion and stock, pour it into leaves or tins, and steam.</p>
+        <ul class="hubfeat__facts">
+          <li><b>1 hr 15 min</b>Time</li>
+          <li><b>6</b>Serves</li>
+          <li><b>Easy</b>Level</li>
+        </ul>
+        <p class="hubfeat__uses">Made with <span>Powdered beans</span><span>Red palm oil</span></p>
+        <span class="arrowlink">Read the recipe</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ ALL POSTS: recipes, articles and tips, mixed ============ -->
+<section class="on-paper hub" id="posts">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Recipes and articles</h2>
+    </div>
+    <div class="filters" role="radiogroup" aria-label="Show">
+      <input type="radio" name="h" id="h-all" checked><label for="h-all">All</label>
+      <input type="radio" name="h" id="h-recipe"><label for="h-recipe">Recipes</label>
+      <input type="radio" name="h" id="h-article"><label for="h-article">Articles</label>
+      <input type="radio" name="h" id="h-tip"><label for="h-tip">Kitchen tips</label>
+    </div>
+    <div class="hubgrid">
+      <a class="hcard " href="#" data-tags="recipe">
+        <div class="hcard__img"><span class="hcard__chip">Recipe</span><img src="../images/stock/akara-plate.jpg" alt="" loading="lazy"></div>
+        <div class="hcard__body"><p class="art__meta">Recipe &middot; 40 min</p><h3>Akara, crisp outside and soft inside</h3><p>The batter, the oil temperature, and why you beat it longer than you think.</p></div></a>
+      <a class="hcard " href="#" data-tags="article">
+        <div class="hcard__img"><img src="../images/stock/beans-bowl.jpg" alt="" loading="lazy"></div>
+        <div class="hcard__body"><p class="art__meta">Cooking &middot; 5 min read</p><h3>Raw or powdered: which for which dish</h3><p>When to soak and grind, and when to reach for the powder.</p></div></a>
+      <a class="hcard hcard--wide" href="#" data-tags="recipe">
+        <div class="hcard__img"><span class="hcard__chip">Recipe</span><img src="../images/stock/beans-macro.jpg" alt="" loading="lazy"></div>
+        <div class="hcard__body"><p class="art__meta">Recipe &middot; 1 hr 30 min</p><h3>Ewa agoyin with palm oil pepper sauce</h3><p>Soft mashed beans under a dark, slow-fried sauce of dried pepper and onions in red palm oil.</p></div></a>
+      <div class="hcard hcard--tip" data-tags="tip">
+        <p class="art__meta">Kitchen tip</p>
+        <p class="hcard__tipq">Use a dry spoon in honey and in anything powdered. Water is what spoils them.</p>
+        <span class="hcard__tipby">From the Sustiva kitchen</span></div>
+      <a class="hcard " href="#" data-tags="recipe">
+        <div class="hcard__img"><span class="hcard__chip">Recipe</span><img src="../images/stock/plantain-dried-sack.jpg" alt="" loading="lazy"></div>
+        <div class="hcard__body"><p class="art__meta">Recipe &middot; 15 min</p><h3>A smooth plantain swallow</h3><p>Plantain powder stirred into hot water, with the trick for no lumps.</p></div></a>
+      <a class="hcard " href="#" data-tags="article">
+        <div class="hcard__img"><img src="../images/stock/market-women-grains.jpg" alt="" loading="lazy"></div>
+        <div class="hcard__body"><p class="art__meta">Storage &middot; 4 min read</p><h3>How to store dry staples so they keep</h3><p>Containers, damp, and what to do with a big bag.</p></div></a>
+      <a class="hcard " href="#" data-tags="article">
+        <div class="hcard__img"><img src="../images/stock/farm-woman.jpg" alt="" loading="lazy"></div>
+        <div class="hcard__body"><p class="art__meta">Sourcing &middot; 3 min read</p><h3>What we look for when we buy stock</h3><p>The checks we make before anything comes into the shop.</p></div></a>
+      <div class="hcard hcard--tip hcard--tip-light" data-tags="tip">
+        <p class="art__meta">Kitchen tip</p>
+        <p class="hcard__tipq">Warm palm oil gently before a stew. Too hot, too fast and it turns bitter.</p>
+        <span class="hcard__tipby">From the Sustiva kitchen</span></div>
+      <a class="hcard " href="#" data-tags="recipe">
+        <div class="hcard__img"><span class="hcard__chip">Recipe</span><img src="../images/stock/hero-3-honey.jpg" alt="" loading="lazy"></div>
+        <div class="hcard__body"><p class="art__meta">Recipe &middot; 10 min</p><h3>Honey and ginger for a cold morning</h3><p>Hot water, fresh ginger, lemon and a spoon of honey.</p></div></a>
+      <a class="hcard hcard--wide" href="#" data-tags="recipe">
+        <div class="hcard__img"><span class="hcard__chip">Recipe</span><img src="../images/stock/hero-akara-frying.jpg" alt="" loading="lazy"></div>
+        <div class="hcard__body"><p class="art__meta">Recipe &middot; 1 hr</p><h3>Akara for a crowd</h3><p>Scaling the batter for a party, and keeping the first batch crisp.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHARE A RECIPE ============ -->
+<section class="share" id="share">
+  <div class="wrap share__in">
+    <div class="share__img"><img src="../images/stock/akara-basket.jpg" alt="Akara in a basket" loading="lazy"></div>
+    <div>
+      <h2>Cook with something from Sustiva? Send us how you make it.</h2>
+      <p>Send the recipe and a photo on WhatsApp. If we post it here, we credit you by
+      name.</p>
+      <a class="btn-wa btn-wa--big" href="https://wa.me/2340000000000?text=Hello%20Sustiva%20Foods%2C%20I%20would%20like%20to%20share%20a%20recipe."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg> Send a recipe on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER: identical on every page (footer.php) ============ -->
+<footer class="foot" id="contact">
+  <div class="foot__strip" id="delivery">
+    <div class="wrap">
+      <div><b>Delivery across Nigeria</b><span>Lagos, and nationwide by arrangement. Weekend delivery available.</span></div>
+      <div><b>Order on WhatsApp</b><span>Tell us what you need. We confirm stock before you pay.</span></div>
+      <div><b>Bulk for vendors</b><span>Restaurants and food vendors, ask us for bulk pricing.</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot__cols">
+      <div class="foot__about">
+        <a class="nav__logo" href="index-v3.html" style="color:var(--cream)">
+          <svg width="32" height="32" viewBox="0 0 96 96" aria-hidden="true">
+            <defs><mask id="bean-foot"><rect width="96" height="96" fill="#000"/>
+              <ellipse cx="46" cy="58" rx="25" ry="18" fill="#fff"/>
+              <ellipse cx="41" cy="85" rx="20" ry="15" fill="#000"/></mask></defs>
+            <rect width="96" height="96" fill="#F5F1E6" mask="url(#bean-foot)"/>
+            <path d="M65 46 C71 39 71 32 68 27" fill="none" stroke="#F5F1E6" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M0 -12 C8 -4 8 7 0 12 C-8 7 -8 -4 0 -12 Z" fill="#8AB661" transform="translate(73,19) rotate(36)"/>
+          </svg>
+          Sustiva Foods
+        </a>
+        <p>Clean, everyday food staples from Lagos. Order on WhatsApp, pay
+        before delivery, and buy in person if you are nearby.</p>
+        <a class="btn btn--sprout" href="https://wa.me/2340000000000">Message us on WhatsApp</a>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="shop-v1.html">All products</a></li><li><a href="shop-v1.html#best-sellers">Best seller</a></li>
+        <li><button type="button" popovertarget="wa">Order on WhatsApp</button></li><li><a href="index-v3.html#bulk">Bulk and vendors</a></li>
+        <li><a href="order-v1.html">Checkout</a></li>
+      </ul></div>
+      <div><h4>Discover</h4><ul>
+        <li><a href="discover-v1.html#about">About us</a></li><li><a href="discover-v1.html#sourcing">Sourcing</a></li>
+        <li><a href="#delivery">Delivery</a></li><li><a href="discover-v1.html#faq">Questions</a></li>
+        <li><a href="contact-v1.html">Say hi</a></li>
+      </ul></div>
+      <div><h4>Community</h4><ul>
+        <li><a href="community-v1.html">Community hub</a></li><li><a href="index-v3.html#reviews">Reviews</a></li>
+        <li><a href="#">Instagram</a></li><li><a href="#">WhatsApp channel</a></li>
+      </ul></div>
+    </div>
+    <div class="foot__bot">
+      <span>&copy; 2026 Sustiva Foods. Lagos, Nigeria.</span>
+      <span><a href="#">Privacy</a> &middot; <a href="#">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
