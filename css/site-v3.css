@@ -1092,6 +1092,120 @@ html.pencil-selection-active .co__empty,html.pencil-selection-active .co__note{d
   .paystep--done{padding:44px 20px}
 }
 
+/* ============ Round 6: positioning, before and after photos, articles ============ */
+/* home hero: dark panel on the left, the person on the right, a slanted edge */
+.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  min-height:min(100vh,900px);padding:0;background:var(--forest-deep);color:var(--cream);overflow:hidden}
+.hero2__copy{position:relative;z-index:2;align-self:end;padding:120px 0 72px var(--margin);
+  margin-left:max(0px,calc((100vw - var(--wrap)) / 2));margin-right:-14%}
+.hero2__h{font-family:var(--display);font-weight:700;font-size:clamp(40px,3.6vw + 10px,76px);
+  line-height:1;letter-spacing:-.035em;max-width:15ch;margin:0 0 18px;text-wrap:balance}
+.hero2__img{position:relative;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.hero2__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+.hero2__img::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(90deg,rgba(20,53,38,.55) 0%,rgba(20,53,38,0) 40%)}
+@media (max-width:900px){
+  .hero2{grid-template-columns:1fr}
+  .hero2__img{order:-1;height:56vh;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+  .hero2__copy{margin:0;padding:24px var(--margin) 64px}
+}
+
+/* hero and reviews: a short sprout line, the one accent repeated on the page */
+.hero2__edge{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.hero2__edge line{stroke:var(--sprout);stroke-opacity:.6;stroke-width:2;vector-effect:non-scaling-stroke}
+.reviews{position:relative}
+.reviews__line{position:absolute;top:0;left:calc(50% + 1.8%);width:2px;height:50%;z-index:2;
+  pointer-events:none;background:var(--sprout);opacity:.6}
+.hero2__edge line{stroke:var(--sprout);stroke-opacity:.6;stroke-width:2;vector-effect:non-scaling-stroke}
+@media (max-width:900px){.hero2__edge,.reviews__line{display:none}}
+
+/* checkout: delivery note and the Lagos area list */
+.co__fee{margin:-8px 0 0;font-size:14.5px;color:var(--stone)}
+.hiform select{width:100%;font-family:var(--body);font-weight:400;font-size:16px;padding:14px 16px;
+  border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--cream);color:var(--ink)}
+.hiform select:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(138,182,97,.35)}
+/* hero: a short line under the headline */
+.hero h1:has(+ .hero__sub){margin-bottom:18px}
+.hero__sub{color:rgba(245,241,230,.9);font-size:clamp(17px,.5vw + 14px,21px);line-height:1.5;
+  max-width:44ch;margin:0 0 40px}
+
+/* why Sustiva: the value proposition after the hero */
+.why{padding:96px 0}
+.why__in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px;align-items:start}
+.why__head h2{max-width:13ch;margin-bottom:18px}
+.why__head p{color:var(--stone);font-size:17px;max-width:36ch;margin:0}
+.why__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:40px 44px}
+.why__list li{display:grid;grid-template-columns:64px 1fr;column-gap:18px;align-items:start}
+.why__list li > b{font-family:var(--display);font-size:20px;line-height:1.2;align-self:center}
+.why__list li > span:last-child{grid-column:2;color:var(--stone);font-size:15.5px;margin-top:6px}
+.why__num,.why__icon{grid-row:span 2;width:64px;height:64px;border-radius:var(--r-lg);display:grid;
+  place-items:center;background:var(--cream);color:var(--forest)}
+.why__num{background:var(--forest);color:var(--cream);font-family:var(--display);font-weight:800;
+  font-size:26px;line-height:1;letter-spacing:-.03em;align-content:center;gap:2px}
+.why__num small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sprout)}
+.why__icon svg{width:28px;height:28px}
+
+/* before and after: the raw produce, then processed and packed, crossfading */
+.duo{position:relative}
+.duo > img,.duo > .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duo > img:first-of-type{position:relative}
+.duo > :is(img,.ph):nth-of-type(2),.duo > .ph{opacity:0}
+.duo__tag{position:absolute;left:14px;bottom:14px;z-index:2;display:grid;
+  background:var(--cream);color:var(--forest);border-radius:var(--r-sm);padding:5px 10px;
+  font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.04em}
+.duo__tag span{grid-area:1/1}
+.duo__tag span:last-child{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .duo > :is(img:nth-of-type(2),.ph),.duo__tag span:last-child{animation:duoIn 7s ease-in-out infinite}
+  .duo__tag span:first-child{animation:duoOut 7s ease-in-out infinite}
+}
+@keyframes duoIn{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@keyframes duoOut{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+
+/* articles listing: category filters */
+.arts:has(#a-recipes:checked) .hcard:not([data-tags~="recipes"]),
+.arts:has(#a-cooking:checked) .hcard:not([data-tags~="cooking"]),
+.arts:has(#a-storage:checked) .hcard:not([data-tags~="storage"]),
+.arts:has(#a-safety:checked) .hcard:not([data-tags~="safety"]),
+.arts:has(#a-farm:checked) .hcard:not([data-tags~="farm"]){display:none}
+.newsband{padding:64px 0}
+.newsband__in{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.newsband h2{margin-bottom:8px}
+.newsband p:not(.label){margin:0;color:var(--stone)}
+
+/* one article */
+.post{padding-bottom:96px}
+.post__head{max-width:760px;margin:0 auto 36px;text-align:center}
+.post__head h1{font-size:clamp(36px,2.6vw + 18px,64px);line-height:1.02;letter-spacing:-.03em;margin:10px 0 18px}
+.post__lead{font-size:clamp(18px,.5vw + 15px,22px);color:#2E3530;margin:0 0 16px}
+.post__by{font-size:14px;color:var(--stone);margin:0}
+.post__img{margin:0 0 56px;aspect-ratio:21/9;border-radius:var(--r-md);overflow:hidden}
+.post__img img{width:100%;height:100%;object-fit:cover}
+.post__in{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;max-width:1080px;margin:0 auto}
+.post__body{font-size:17.5px;line-height:1.75;max-width:66ch}
+.post__body h2{font-size:clamp(24px,1vw + 18px,32px);margin:44px 0 14px}
+.post__body h2:first-child{margin-top:0}
+.post__body p{margin:0 0 18px}
+.post__body ul,.post__body ol{margin:0 0 18px;padding-left:22px}
+.post__body li{margin-bottom:10px}
+.post__tip{background:var(--cream);border-left:4px solid var(--sprout);border-radius:var(--r-sm);padding:18px 22px}
+.post__tip b{display:block;font-family:var(--display);color:var(--forest)}
+.post__side{display:flex;flex-direction:column;gap:28px;position:sticky;top:calc(var(--nav-h) + 24px);align-self:start}
+.post__buy{border:1px solid var(--line);border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.post__buy img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-sm);margin-bottom:6px}
+.post__buy p:not(.art__meta){margin:0 0 6px;color:var(--stone);font-size:15px}
+.post__share{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:15px}
+.post__share .art__meta{margin:0;width:100%}
+
+@media (max-width:900px){
+  .why{padding:72px 0}
+  .why__in{grid-template-columns:1fr;gap:40px}
+  .why__list{grid-template-columns:1fr;gap:28px}
+  .post__in{grid-template-columns:1fr;gap:48px}
+  .post__side{position:static}
+  .post__img{aspect-ratio:4/3}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}

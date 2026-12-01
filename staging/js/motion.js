@@ -17,14 +17,17 @@
     function list(sel) { return gsap.utils.toArray(sel).filter(function (el) { return !skip(el); }); }
 
     // 1. page openings: hero copy, or the heading block on pages with no hero
-    var heroCopy = document.querySelector('.hero__copy');
+    var heroCopy = document.querySelector('.hero__copy, .hero2__copy');
     if (heroCopy) {
       gsap.from(heroCopy.children, { y: 46, autoAlpha: 0, duration: 1.2, ease: ease, stagger: 0.14, delay: 0.1 });
-      gsap.from('.hero .slides', { scale: 1.08, duration: 2.4, ease: 'power2.out' });
-      gsap.to('.hero .slides', { yPercent: 10, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      if (document.querySelector('.hero .slides')) {
+        gsap.from('.hero .slides', { scale: 1.08, duration: 2.4, ease: 'power2.out' });
+        gsap.to('.hero .slides', { yPercent: 10, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      }
+      if (document.querySelector('.hero2__img')) gsap.from('.hero2__img img', { scale: 1.08, duration: 2.4, ease: 'power2.out' });
     }
-    gsap.from(list('.page-top .crumbs, .shop__head > *, .hi__head > *, .paysteps'),
+    gsap.from(list('.page-top .crumbs, .shop__head > *, .hi__head > *, .post__head > *, .paysteps'),
       { y: 32, autoAlpha: 0, duration: 0.9, ease: ease, stagger: 0.08 });
 
     // 2. section headings rise as they come into view
@@ -37,7 +40,8 @@
     // 3. groups of cards and rows come in one after another
     // the shop grid is left still: it is filtered, and moving every card was too much
     var groups = list('.hcard, .rcard, .way, .steps3 li, .faq__in .acc details, ' +
-      '.impact__facts li, .about__values li, .sourcing__strip figure, .hi__ways .way, .hubfeat__facts li');
+      '.impact__facts li, .about__values li, .sourcing__strip figure, .hi__ways .way, .hubfeat__facts li, ' +
+      '.why__list li');
     gsap.set(groups, { y: 44, autoAlpha: 0 });
     ScrollTrigger.batch(groups, {
       start: 'top 92%', once: true,
@@ -53,7 +57,7 @@
     });
 
     // 4. photographs open from a slightly cropped frame and settle
-    list('.about__img, .bulkhome__img, .hubfeat__img, .share__img, .reviews__img').forEach(function (w) {
+    list('.about__img, .bulkhome__img, .hubfeat__img, .share__img, .reviews__img, .post__img').forEach(function (w) {
       var tl = gsap.timeline({ scrollTrigger: { trigger: w, start: 'top 85%', once: true } });
       tl.fromTo(w, { clipPath: 'inset(10% 8% 10% 8%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power2.out', clearProps: 'clipPath' });
       var img = w.querySelector('img');

@@ -20,7 +20,8 @@ working files by `python scripts/build-staging.py`; never edit `staging/` by han
 | `shop-v1.html` | All products, with filter tabs |
 | `product-v1.html` | Product page template (raw beans) |
 | `discover-v1.html` | About, process timeline, sourcing, articles, FAQ |
-| `community-v1.html` | Community hub: recipes, articles and kitchen tips |
+| `articles-v1.html` | Articles and recipes, with category filters (replaced the community hub) |
+| `article-v1.html` | One article (the WordPress single post template) |
 | `contact-v1.html` | Say hi |
 | `order-v1.html` | Checkout: continue here (details, bank transfer, "I have paid" form) or continue on WhatsApp (QR code and the order to copy) |
 | `pay-v1.html` | Pay page for orders confirmed on WhatsApp, opened from a link such as `pay-v1.html?ref=SUS-1042&amount=18500` |
@@ -35,7 +36,7 @@ working files by `python scripts/build-staging.py`; never edit `staging/` by han
 
 ## Placeholders
 
-Prices and delivery fees are samples. The WhatsApp number (`2340000000000`), the
+Prices are samples; delivery is paid on dispatch. The WhatsApp number (`2340000000000`), the
 QR code (`images/whatsapp-qr.svg`) and the bank details are placeholders. Forms
 do not send anything in this prototype.
 

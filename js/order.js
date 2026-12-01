@@ -8,7 +8,7 @@
    4. Checkout page (order-v1.html): first a choice, continue here (details,
       transfer, "I have paid" form) or continue on WhatsApp (QR code and the order to copy).
    In WordPress: product data comes from ACF fields printed into the same data-
-   attributes; delivery fees and bank details become theme options. */
+   attributes; bank details become theme options. Delivery is paid on dispatch. */
 (function () {
   var KEY = 'sustiva-order';
   var WA_NUMBER = '2340000000000';                 // placeholder, see PLAN.md
@@ -132,7 +132,6 @@
     var tabs = co.querySelectorAll('[data-tab]');
     var at = '1';
     function delivery() { return form.querySelector('input[name="delivery"]:checked'); }
-    function fee() { var d = delivery(); return d && d.dataset.fee !== '' ? Number(d.dataset.fee) : null; }
 
     function orderText() {
       var items = load();
@@ -147,27 +146,15 @@
     function update() {
       var items = load();
       co.classList.toggle('is-empty', items.length === 0 && (at === '1' || at === 'wa'));
-      var showFee = at === '2' || at === '3';
-      var f = fee();
-      co.querySelectorAll('[data-fee-out]').forEach(function (e) {
-        e.textContent = !showFee ? (at === 'wa' ? 'We confirm on WhatsApp' : 'Chosen next')
-          : f === null ? 'We confirm on WhatsApp' : f === 0 ? 'Free' : naira(f);
-      });
-      var t = subtotal(items) + (showFee && f ? f : 0);
-      co.querySelectorAll('[data-total]').forEach(function (e) {
-        e.textContent = naira(t) + (showFee && f !== null ? '' : ' + delivery');
-      });
+      // delivery is paid on dispatch, so the total is the items
+      var t = subtotal(items);
+      co.querySelectorAll('[data-total]').forEach(function (e) { e.textContent = naira(t); });
       var d = delivery();
-      var collect = d && d.value === 'collect';
-      var addr = co.querySelector('[data-address]');
-      addr.hidden = collect;
-      addr.querySelector('textarea').required = !collect;
-      // outside Lagos: the fee is not known, so those orders go to WhatsApp
-      var outside = f === null;
-      co.querySelector('[data-outside-note]').hidden = !outside;
-      co.querySelector('[data-details-fields]').hidden = outside;
-      co.querySelector('[data-details-go]').hidden = outside;
-      co.querySelectorAll('[data-details-fields] [required]').forEach(function (i) { i.disabled = outside; });
+      // In Lagos: pick an area. Outside Lagos: type the state and town.
+      var lagos = !d || d.value === 'lagos';
+      var area = co.querySelector('[data-area]'), state = co.querySelector('[data-state]');
+      area.hidden = !lagos; area.querySelector('select').required = lagos;
+      state.hidden = lagos; state.querySelector('input').required = !lagos;
       var txt = co.querySelector('[data-wa-text]');
       txt.value = orderText();
       co.querySelector('[data-wa-order]').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(txt.value);
@@ -201,7 +188,6 @@
     form.addEventListener('change', update);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (fee() === null) return;
       go(3);
     });
 
@@ -250,11 +236,11 @@
         upform.querySelectorAll('[data-from]').forEach(function (i) {
           if (!i.value) i.value = form.elements[i.getAttribute('data-from')].value.trim();
         });
-        var f = fee() || 0;
-        upform.querySelector('[data-amount-in]').value = String(subtotal(load()) + f);
+        upform.querySelector('[data-amount-in]').value = String(subtotal(load()));
         var d = delivery();
         upform.querySelector('[data-order-in]').value = orderText() + '\nDelivery: ' + d.dataset.label +
-          (d.value !== 'collect' ? '\nAddress: ' + form.elements.address.value.trim() : '');
+          (d.value === 'lagos' ? ', ' + form.elements.area.value : ', ' + form.elements.state.value.trim()) +
+          '\nAddress: ' + form.elements.address.value.trim() + '\nDelivery fee: paid on dispatch';
       });
     });
     upform.addEventListener('submit', function (e) {

@@ -18,10 +18,11 @@ PAGES = {
     "shop-v1.html": "shop.html",
     "product-v1.html": "product.html",
     "discover-v1.html": "discover.html",
-    "community-v1.html": "community.html",
     "contact-v1.html": "contact.html",
     "order-v1.html": "checkout.html",
     "pay-v1.html": "pay.html",
+    "articles-v1.html": "articles.html",
+    "article-v1.html": "article.html",
 }
 ASSETS = ["css/site-v3.css", "js/site.js", "js/order.js", "js/motion.js", "js/vendor",
           "fonts", "images"]

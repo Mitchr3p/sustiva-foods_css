@@ -15,7 +15,7 @@
 
   // 1. nav: transparent over a hero, always solid on pages without one
   var nav = document.querySelector('.nav');
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.hero, .hero2');
   function setNav() {
     var limit = hero.offsetHeight - 90;
     nav.classList.toggle('is-solid', window.scrollY > Math.min(limit, 120));

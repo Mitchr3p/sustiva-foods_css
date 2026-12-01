@@ -32,3 +32,18 @@ Rejected on inspection, never used: locust beans passed off as cowpeas, an
 Indian yardlong bean, Ugandan cowpeas, cassava, a tea plantation, a "beans"
 market photo with no beans, and an Unsplash "fried food" photo that is Indian
 puri, not akara.
+
+Added 28 Nov 2026, same rules (stand-ins until the client sends photographs):
+
+| File | Shows | Author | Licence | Used for |
+|---|---|---|---|---|
+| `red-oil-bottles.jpg` | [Bottles of red oil](https://commons.wikimedia.org/wiki/File:Bottles_of_red_oil.jpg) | Daniel Paullll | CC BY-SA 4.0 | Red palm oil product card |
+| `plantain-unripe.jpg` | [Unripe Plantain Bunches](https://commons.wikimedia.org/wiki/File:Unripe_Plantain_Bunches.jpg) | Uthman salma | CC0 | Plantain powder card, first slide (before processing) |
+| `akara-yagi.jpg` | [Akara with yagi](https://commons.wikimedia.org/wiki/File:Akara_with_yagi.jpg) | Matino183 | CC BY-SA 4.0 | Articles, community |
+| `moi-moi-stew.jpg` | [Moi-moi with stew](https://commons.wikimedia.org/wiki/File:Moi-moi_with_stew.jpg) | MOIBARDE | CC BY-SA 4.0 | Articles |
+| `farmland.jpg` | [Cultivated farmland in Nigeria](https://commons.wikimedia.org/wiki/File:Cultivated_farmland_in_Nigeria.jpg) | Confidence24 | CC BY-SA 4.0 | Sourcing strip, articles |
+| `family-eating.jpg` | [Family eating together](https://commons.wikimedia.org/wiki/File:Family_eating_together.jpg) | Kwameghana | CC BY-SA 4.0 | Home reviews |
+| `hero-smile.jpg` | [A Smiling woman harvest tea leave at Bumbuli Plantation](https://commons.wikimedia.org/wiki/File:A_Smiling_woman_harvest_tea_leave_at_Bumbuli_Plantation.jpg) | Thatkaguruguy | CC BY-SA 4.0 | Home hero |
+| `people-group.jpg` | [Almuerzo día 1 en Suykutambo](https://commons.wikimedia.org/wiki/File:Almuerzo_d%C3%ADa_1_en_Suykutambo.jpg) | Ana G. Pumacayo | CC BY-SA 4.0 | Home panel The People |
+| `table-spread.jpg` | [Israeli weekday family dinner feast](https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Israeli_weekday_family_dinner_feast.jpg) | HaJunkiyada | CC BY-SA 4.0 | Home panel The Table |
+| `articles-worktop.jpg` | [Chef's Station (Unsplash)](https://commons.wikimedia.org/wiki/File:Chef%27s_Station_(Unsplash).jpg) | Todd Quackenbush | CC0 (Unsplash) | Articles hero |
