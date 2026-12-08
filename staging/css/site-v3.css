@@ -547,7 +547,7 @@ html.js .offertab__x{display:block}
   background:none;opacity:.6;transition:opacity .16s,border-color .16s}
 .thumbs button[aria-current="true"],.thumbs button:hover{opacity:1;border-color:var(--forest)}
 .thumbs img{width:100%;aspect-ratio:1;object-fit:cover}
-.buy h1{font-size:clamp(38px,2.6vw + 18px,60px);line-height:1;letter-spacing:-.03em;margin:0 0 16px}
+.buy h1{font-size:clamp(28px,1.4vw + 16px,40px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
 .buy__price{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.01em;margin:0}
 .buy__price small{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.06em;
   text-transform:uppercase;color:#A8461F;margin-left:10px}
