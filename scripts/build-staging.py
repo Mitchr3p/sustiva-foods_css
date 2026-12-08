@@ -23,6 +23,8 @@ PAGES = {
     "pay-v1.html": "pay.html",
     "articles-v1.html": "articles.html",
     "article-v1.html": "article.html",
+    "privacy-v1.html": "privacy.html",
+    "terms-v1.html": "terms.html",
 }
 ASSETS = ["css/site-v3.css", "js/site.js", "js/order.js", "js/motion.js", "js/vendor",
           "fonts", "images"]

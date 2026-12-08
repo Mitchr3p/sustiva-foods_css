@@ -1187,6 +1187,8 @@ html.pencil-selection-active .co__empty,html.pencil-selection-active .co__note{d
 .post__body{font-size:17.5px;line-height:1.75;max-width:66ch}
 .post__body h2{font-size:clamp(24px,1vw + 18px,32px);margin:44px 0 14px}
 .post__body h2:first-child{margin-top:0}
+.legal .post__body{margin:0 auto}
+.legal .post__body h2{font-size:clamp(21px,.6vw + 17px,26px);margin:36px 0 10px}
 .post__body p{margin:0 0 18px}
 .post__body ul,.post__body ol{margin:0 0 18px;padding-left:22px}
 .post__body li{margin-bottom:10px}
