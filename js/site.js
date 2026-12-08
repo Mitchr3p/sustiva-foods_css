@@ -141,20 +141,70 @@
   }
 
   // 3. offer pop-up and side tab
+  // Only on pages whose <body> has data-offer (home and shop). The tab and the
+  // automatic pop-up wait until the visitor scrolls past the element named in
+  // data-offer (the home hero), or past half a screen when it is empty.
+  // The automatic pop-up shows at most once a visit, OFFER_PER_DAY times in 24
+  // hours and OFFER_PER_WEEK times in 7 days, and never again after sign-up.
+  // The tab and the Community menu card still open it on request.
+  var OFFER_PER_DAY = 2, OFFER_PER_WEEK = 5, OFFER_DELAY = 1500;
   var offer = document.getElementById('offer');
   var tab = document.querySelector('.offertab');
-  var store = window.sessionStorage;
-  if (tab && store && store.getItem('sustiva-tab-closed')) tab.remove();
+  var host = document.body.hasAttribute('data-offer');
+  var session = window.sessionStorage, local = window.localStorage;
+  function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
+  function set(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
+  if (tab && (!host || get(session, 'sustiva-tab-closed') || get(local, 'sustiva-offer-joined'))) { tab.remove(); tab = null; }
   var x = document.querySelector('.offertab__x');
-  if (x) x.addEventListener('click', function () {
+  if (x && tab) x.addEventListener('click', function () {
     tab.remove();
-    try { store.setItem('sustiva-tab-closed', '1'); } catch (e) {}
+    set(session, 'sustiva-tab-closed', '1');
   });
-  if (offer && typeof offer.showPopover === 'function' && store && !store.getItem('sustiva-offer-seen')) {
+  var form = offer && offer.querySelector('form');
+  if (form) form.addEventListener('submit', function () { set(local, 'sustiva-offer-joined', '1'); });
+
+  function mayAutoShow() {
+    if (get(local, 'sustiva-offer-joined') || get(session, 'sustiva-offer-seen')) return false;
+    var now = Date.now(), shows = [];
+    try { shows = JSON.parse(get(local, 'sustiva-offer-shows') || '[]'); } catch (e) {}
+    shows = shows.filter(function (t) { return now - t < 7 * 864e5; });
+    var today = shows.filter(function (t) { return now - t < 864e5; });
+    return today.length < OFFER_PER_DAY && shows.length < OFFER_PER_WEEK;
+  }
+  function autoShow() {
+    if (!offer || typeof offer.showPopover !== 'function' || !mayAutoShow()) return;
     setTimeout(function () {
       if (document.querySelector(':popover-open')) return;
       offer.showPopover();
-      try { store.setItem('sustiva-offer-seen', '1'); } catch (e) {}
-    }, 7000);
+      set(session, 'sustiva-offer-seen', '1');
+      var shows = [];
+      try { shows = JSON.parse(get(local, 'sustiva-offer-shows') || '[]'); } catch (e) {}
+      shows = shows.filter(function (t) { return Date.now() - t < 7 * 864e5; });
+      shows.push(Date.now());
+      set(local, 'sustiva-offer-shows', JSON.stringify(shows));
+    }, OFFER_DELAY);
+  }
+  if (host) {
+    if (tab) tab.classList.add('is-waiting');
+    var fired = false;
+    var fire = function () {
+      if (fired) return;
+      fired = true;
+      if (tab) tab.classList.remove('is-waiting');
+      autoShow();
+    };
+    var sel = document.body.getAttribute('data-offer');
+    var mark = sel && document.querySelector(sel);
+    if (mark && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en, ob) {
+        if (!en[0].isIntersecting && en[0].boundingClientRect.bottom <= 0) { ob.disconnect(); fire(); }
+      }).observe(mark);
+    } else {
+      var onScroll = function () {
+        if (window.scrollY > window.innerHeight * 0.5) { window.removeEventListener('scroll', onScroll); fire(); }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
   }
 })();

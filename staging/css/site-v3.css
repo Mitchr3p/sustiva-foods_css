@@ -325,6 +325,8 @@ section{padding:112px 0}
   padding:20px 11px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.02em;
   box-shadow:4px 0 18px rgba(18,22,19,.12)}
 .offertab__btn:hover{background:var(--sprout);color:var(--ink)}
+.offertab{transition:translate .4s ease,opacity .4s ease}
+.offertab.is-waiting{translate:-100% 0;opacity:0;pointer-events:none}
 .offertab__x{position:relative;z-index:2;width:24px;height:24px;margin:-10px 0 0 -12px;border-radius:50%;border:0;
   background:var(--ink);color:var(--cream);font-size:14px;line-height:24px;padding:0;display:none}
 html.js .offertab__x{display:block}
